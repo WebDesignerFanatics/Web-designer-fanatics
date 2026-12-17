@@ -63,14 +63,55 @@
 </main>
 <footer class="footer"><div class="wrap"><div class="brand"><span class="mark">W</span> WEB DESIGNER FANATICS</div><div>© <span id="year"></span> Web Designer Fanatics. All rights reserved.</div><div class="footerlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div></div></footer>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('leadForm').addEventListener('submit',function(e){
- e.preventDefault();
- const d=new FormData(this);
- const subject=encodeURIComponent('Website project inquiry — '+(d.get('business')||d.get('name')));
- const body=encodeURIComponent('Name: '+d.get('name')+'\nBusiness: '+d.get('business')+'\nEmail: '+d.get('email')+'\nPhone: '+d.get('phone')+'\nProject: '+d.get('need')+'\n\nDetails:\n'+d.get('details'));
- document.getElementById('formMessage').textContent='Your email app should open with your inquiry. Replace hello@yourdomain.com with your real business email before publishing.';
- window.location.href='mailto:hello@yourdomain.com?subject='+subject+'&body='+body;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const form = document.getElementById('leadForm');
+const message = document.getElementById('formMessage');
+const button = form.querySelector('button[type="submit"]');
+
+button.textContent = 'Submit my inquiry →';
+
+const note = form.querySelector('.formfine');
+if (note && note !== message) {
+  note.textContent = 'Submit your project details and we will follow up with you.';
+}
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  button.disabled = true;
+  button.textContent = 'Submitting...';
+  message.textContent = 'Sending your inquiry...';
+
+  const data = Object.fromEntries(new FormData(form));
+
+  try {
+    const response = await fetch('/api/inquiry', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error('Submission failed');
+    }
+
+    message.style.color = '#15803d';
+    message.textContent = 'Thank you! Your inquiry has been received. We will contact you soon.';
+    form.reset();
+
+  } catch (error) {
+    message.style.color = '#dc2626';
+    message.textContent = 'Unable to submit your inquiry. Please try again.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Submit my inquiry →';
+  }
 });
 </script>
+
 </body></html>
