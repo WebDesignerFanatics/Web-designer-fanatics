@@ -14,6 +14,7 @@
 @media(max-width:850px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:60px 0}.visual{min-height:350px}.cards,.work-grid,.pricing{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}.navlinks{gap:15px}.about-grid{gap:28px}}
 @media(max-width:600px){.wrap{width:min(100% - 32px,1160px)}.topbar .wrap{justify-content:center;text-align:center}.nav{height:70px}.navlinks a:not(.btn){display:none}.navlinks{gap:0}.navlinks .btn{padding:10px 13px;font-size:12px}.brand{font-size:16px}.hero{padding:52px 0}.hero p{font-size:15px}.visual{min-height:300px}.float-card{right:0;bottom:4px}.section{padding:65px 0}.cards,.work-grid,.pricing,.process{grid-template-columns:1fr}.price-card .desc{min-height:0}.about-copy h2,.contact h2{font-size:33px}.checks{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.trust .wrap{justify-content:center}.trust strong{width:100%;text-align:center}}
 .smart-section{background:#fff}.smart-lead{font:700 20px Manrope,sans-serif;color:var(--muted);margin:0 0 15px}.smart-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.smart-card{background:#f5f7fc;border:1px solid var(--line);border-radius:15px;padding:23px}.smart-icon{display:grid;place-items:center;width:48px;height:48px;background:#e5ecff;color:var(--blue);border-radius:12px;font:800 15px Manrope,sans-serif;margin-bottom:17px}.smart-card h3{font-size:17px;letter-spacing:-.4px;margin:0 0 9px}.smart-card p{font-size:13px;color:var(--muted);margin:0}.smart-hook{margin-top:30px;background:linear-gradient(120deg,#0c1830,#244a8b);border-radius:18px;padding:40px;text-align:center;color:white}.smart-hook .eyebrow{color:#a9bfff}.smart-hook h3{font-size:clamp(23px,3vw,35px);max-width:850px;margin:16px auto 24px;letter-spacing:-.8px}.smart-hook p{color:#c5d5f4;font-size:13px;margin:18px 0 0}@media(max-width:850px){.smart-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.smart-grid{grid-template-columns:1fr}.smart-hook{padding:27px 19px}}</style>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="topbar"><div class="wrap"><span>Websites built to help small businesses grow</span><span>Serving businesses across Florida</span></div></div>
@@ -58,7 +59,7 @@
 <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div><div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" placeholder="(555) 555-5555"></div>
 <div class="field full"><label for="need">What do you need?</label><select id="need" name="need"><option>New business website</option><option>Redesign my current website</option><option>Website updates or new features</option><option>Not sure yet — let's discuss</option></select></div>
 <div class="field full"><label for="details">Tell us about your project</label><textarea id="details" name="details" placeholder="What does your business do? Do you have a website now? What would you like it to do?"></textarea></div>
-</div><button class="btn" type="submit">Prepare my inquiry&nbsp; →</button><div class="formfine">This demo form opens an email draft. Connect your business email or a form service before publishing.</div><div id="formMessage" class="formfine" aria-live="polite"></div></form>
+</div><div class="cf-turnstile" data-sitekey="0x4AAAAAAG3G8rg-lcg--lWF"></div><button class="btn" type="submit">Prepare my inquiry&nbsp; →</button><div class="formfine">This demo form opens an email draft. Connect your business email or a form service before publishing.</div><div id="formMessage" class="formfine" aria-live="polite"></div></form>
 </div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="brand"><span class="mark">W</span> WEB DESIGNER FANATICS</div><div>© <span id="year"></span> Web Designer Fanatics. All rights reserved.</div><div class="footerlinks"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div></div></footer>
@@ -86,6 +87,11 @@ form.addEventListener('submit', async function(e) {
   const data = Object.fromEntries(new FormData(form));
 
   try {
+  if (!data['cf-turnstile-response']) {
+    message.style.color = '#dc2626';
+    message.textContent = 'Please complete the security verification.';
+    return;
+  }
     const response = await fetch('/api/inquiry', {
       method: 'POST',
       headers: {
@@ -107,10 +113,14 @@ form.addEventListener('submit', async function(e) {
   } catch (error) {
     message.style.color = '#dc2626';
     message.textContent = 'Unable to submit your inquiry. Please try again.';
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Submit my inquiry →';
+} finally {
+  button.disabled = false;
+  button.textContent = 'Submit my inquiry →';
+
+  if (window.turnstile) {
+    window.turnstile.reset();
   }
+}
 });
 </script>
 
