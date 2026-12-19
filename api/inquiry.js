@@ -62,6 +62,44 @@ module.exports = async function handler(req, res) {
         error: "Unable to save inquiry."
       });
     }
+    // Send automatic inquiry notification
+    try {
+      const emailResponse = await fetch(
+        "https://api.resend.com/emails",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json"
+          },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({
+            from: `Web Designer Fanatics <${process.env.RESEND_FROM_EMAIL}>`,
+            to: [process.env.INQUIRY_NOTIFICATION_EMAIL],
+            subject: "New Website Inquiry - Web Designer Fanatics",
+            text: [
+              "You have received a new website inquiry!",
+              "",
+              `Name: ${inquiry.full_name}`,
+              `Business: ${inquiry.business_name}`,
+              `Email: ${inquiry.email}`,
+              `Phone: ${inquiry.phone}`,
+              `Service: ${inquiry.service_type}`,
+              `Budget: ${inquiry.budget}`,
+              "",
+              `Project Details: ${inquiry.project_details}`
+            ].join("\n")
+          })
+        }
+      );
+
+      if (!emailResponse.ok) {
+        console.error("Email notification failed:", emailResponse.status);
+      }
+    } catch (emailError) {
+      console.error("Unable to send email notification.");
+    }
+
 
     return res.status(201).json({
       success: true,
