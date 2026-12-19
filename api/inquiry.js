@@ -9,7 +9,45 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === "string"
       ? JSON.parse(req.body)
       : req.body || {};
+    // Verify Cloudflare Turnstile security token
+    const token = body["cf-turnstile-response"];
+    const secret = process.env.TURNSTILE_SECRET_KEY;
 
+    if (!secret) {
+      return res.status(500).json({
+        error: "Security configuration unavailable."
+      });
+    }
+
+    if (typeof token !== "string" || !token || token.length > 2048) {
+      return res.status(400).json({
+        error: "Please complete the security verification."
+      });
+    }
+
+    const verification = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        body: new URLSearchParams({
+          secret: secret,
+          response: token
+        }),
+        signal: AbortSignal.timeout(8000)
+      }
+    );
+
+    const verificationResult = await verification.json();
+
+    if (
+      !verification.ok ||
+      !verificationResult.success ||
+      !["webdesignerfanatics.com", "www.webdesignerfanatics.com"].includes(verificationResult.hostname)
+    ) {
+      return res.status(403).json({
+        error: "Security verification failed. Please try again."
+      });
+    }
     const clean = (value, max) =>
       typeof value === "string"
         ? value.trim().slice(0, max)
