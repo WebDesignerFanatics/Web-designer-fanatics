@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard | Web Designer Fanatics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #122344;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #0d182e, #244a8b);
+}
+
+.login-card {
+  background: white;
+  padding: 36px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px #0003;
+}
+
+.logo {
+  background: #315cf5;
+  color: white;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d7dfec;
+  border-radius: 9px;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+button {
+  background: #315cf5;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.login-button {
+  width: 100%;
+}
+
+.message {
+  font-size: 13px;
+  color: #b91c1c;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+header {
+  background: #0d182e;
+  color: white;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+header strong {
+  font-size: 17px;
+}
+
+.dashboard {
+  max-width: 1400px;
+  margin: auto;
+  padding: 28px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e0e7f0;
+  border-radius: 14px;
+  max-width: 300px;
+  margin: 24px 0;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.stat-card h2 {
+  font-size: 38px;
+  margin: 10px 0 0;
+  color: #315cf5;
+}
+
+.panel {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #e0e7f0;
+  padding: 22px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #e5eaf2;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  min-width: 120px;
+}
+
+th {
+  background: #f4f7fc;
+  color: #475569;
+}
+
+.footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen" class="login-container">
+  <div class="login-card">
+
+    <div class="logo">W</div>
+
+    <h1>Admin Portal</h1>
+
+    <p class="subtitle">
+      Web Designer Fanatics<br>
+      Authorized personnel only.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="email">Email address</label>
+      <input
+        type="email"
+        id="email"
+        autocomplete="username"
+        placeholder="Enter your email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        autocomplete="current-password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button
+        id="loginButton"
+        class="login-button"
+        type="submit"
+      >
+        Secure Sign In
+      </button>
+
+    </form>
+
+    <div id="loginMessage" class="message" aria-live="polite"></div>
+
+    <div class="footer">
+      Web Designer Fanatics
+    </div>
+
+  </div>
+</section>
+
+<section id="dashboardScreen" hidden>
+
+  <header>
+    <strong>WEB DESIGNER FANATICS | ADMIN</strong>
+    <button id="logoutButton">Sign Out</button>
+  </header>
+
+  <main class="dashboard">
+
+    <h1>Business Dashboard</h1>
+
+    <p class="subtitle">
+      Manage and monitor your incoming customer inquiries.
+    </p>
+
+    <div class="stat-card">
+      <span>Total Customer Inquiries</span>
+      <h2 id="totalInquiries">—</h2>
+    </div>
+
+    <div class="panel">
+
+      <div class="panel-header">
+        <h2>Customer Inquiries</h2>
+        <button id="refreshButton">Refresh</button>
+      </div>
+
+      <p id="dashboardMessage" aria-live="polite"></p>
+
+      <div class="table-container">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Private Business Management Portal
+    </div>
+
+  </main>
+
+</section>
+
+<script>
+
+const SUPABASE_URL =
+  "https://wwivbicyelfmknwsinib.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_8yy2sWYbXOTLTN7uuDhM2w_pxL5CV4a";
+
+const ADMIN_ID =
+  "2e97e9f5-2247-4330-99d2-b9558fd4f6be";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const loginScreen =
+  document.getElementById("loginScreen");
+
+const dashboardScreen =
+  document.getElementById("dashboardScreen");
+
+const loginMessage =
+  document.getElementById("loginMessage");
+
+const dashboardMessage =
+  document.getElementById("dashboardMessage");
+
+let requestVersion = 0;
+
+function showLogin() {
+  requestVersion++;
+  dashboardScreen.hidden = true;
+  loginScreen.hidden = false;
+
+  document.getElementById("tableHead").replaceChildren();
+  document.getElementById("tableBody").replaceChildren();
+  document.getElementById("totalInquiries").textContent = "—";
+  dashboardMessage.textContent = "";
+}
+
+async function verifyAdmin() {
+
+  const { data, error } = await db.auth.getUser();
+
+  if (
+    error ||
+    !data.user ||
+    data.user.id !== ADMIN_ID
+  ) {
+    showLogin();
+    return false;
+  }
+
+  return true;
+}
+
+async function showDashboard() {
+
+  if (!(await verifyAdmin())) {
+    return;
+  }
+
+  loginScreen.hidden = true;
+  dashboardScreen.hidden = false;
+
+  await loadInquiries();
+}
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const button =
+    document.getElementById("loginButton");
+
+  button.disabled = true;
+  loginMessage.textContent = "";
+
+  try {
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const password =
+      document.getElementById("password").value;
+
+    const { data, error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error || !data.user) {
+      loginMessage.textContent =
+        "Unable to sign in. Check your credentials.";
+      return;
+    }
+
+    if (data.user.id !== ADMIN_ID) {
+
+      await db.auth.signOut();
+
+      loginMessage.textContent =
+        "Unauthorized account.";
+
+      return;
+    }
+
+    document.getElementById("loginForm").reset();
+
+    await showDashboard();
+
+  } catch (error) {
+
+    loginMessage.textContent =
+      "Connection error. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+
+  }
+
+});
+
+async function loadInquiries() {
+
+  const version = ++requestVersion;
+
+  if (!(await verifyAdmin())) {
+    return;
+  }
+
+  dashboardMessage.textContent =
+    "Loading customer inquiries...";
+
+  const head = document.getElementById("tableHead");
+  const body = document.getElementById("tableBody");
+
+  head.replaceChildren();
+  body.replaceChildren();
+
+  document.getElementById("totalInquiries").textContent = "—";
+
+  try {
+
+    const { data, error, count } = await db
+      .from("customer_inquiries")
+      .select("*", { count: "exact" })
+      .limit(100);
+
+    if (version !== requestVersion) {
+      return;
+    }
+
+    if (error) {
+
+      dashboardMessage.textContent =
+        "Unable to load inquiries: " + error.message;
+
+      return;
+    }
+
+    document.getElementById("totalInquiries")
+      .textContent = count ?? data.length;
+
+    if (!data.length) {
+
+      dashboardMessage.textContent =
+        "No customer inquiries yet.";
+
+      return;
+    }
+
+    const columns = Object.keys(data[0]);
+
+    const headerRow = document.createElement("tr");
+
+    columns.forEach(column => {
+
+      const th = document.createElement("th");
+
+      th.textContent = column.replace(/_/g, " ");
+
+      headerRow.appendChild(th);
+
+    });
+
+    head.appendChild(headerRow);
+
+    data.forEach(inquiry => {
+
+      const row = document.createElement("tr");
+
+      columns.forEach(column => {
+
+        const cell = document.createElement("td");
+
+        const value = inquiry[column];
+
+        cell.textContent =
+          value === null
+          ? "—"
+          : typeof value === "object"
+          ? JSON.stringify(value)
+          : String(value);
+
+        row.appendChild(cell);
+
+      });
+
+      body.appendChild(row);
+
+    });
+
+    dashboardMessage.textContent =
+      "Showing " + data.length + " customer inquiries.";
+
+  } catch (error) {
+
+    if (version === requestVersion) {
+      dashboardMessage.textContent =
+        "Unable to connect. Please try again.";
+    }
+
+  }
+
+}
+
+document.getElementById("refreshButton")
+.addEventListener("click", loadInquiries);
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+  showLogin();
+
+  const { error } = await db.auth.signOut();
+
+  loginMessage.textContent = error
+    ? "Sign out failed. Please try again."
+    : "You have been signed out.";
+
+});
+
+db.auth.onAuthStateChange((event) => {
+
+  if (event === "SIGNED_OUT") {
+    showLogin();
+  }
+
+});
+
+async function initialize() {
+
+  try {
+
+    if (await verifyAdmin()) {
+      await showDashboard();
+    }
+
+  } catch (error) {
+
+    showLogin();
+
+  }
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
