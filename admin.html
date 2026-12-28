@@ -25,11 +25,25 @@ body {
   display: none !important;
 }
 
+h1 {
+  margin: 0 0 10px;
+  font-size: 26px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.subtitle, .muted {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .login-container {
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   padding: 24px;
   background: linear-gradient(135deg, #0d182e, #244a8b);
 }
@@ -49,67 +63,50 @@ body {
   width: 54px;
   height: 54px;
   border-radius: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   font-size: 30px;
   font-weight: bold;
   margin-bottom: 20px;
-}
-
-h1 {
-  font-size: 25px;
-  margin: 0 0 10px;
-}
-
-.subtitle {
-  color: #64748b;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 28px;
 }
 
 label {
   display: block;
   font-size: 13px;
   font-weight: bold;
-  margin-bottom: 8px;
+  margin: 12px 0 8px;
 }
 
-input {
-  width: 100%;
-  padding: 14px;
+input, select {
+  font: inherit;
+  color: inherit;
+  padding: 12px;
   border: 1px solid #d7dfec;
   border-radius: 9px;
-  margin-bottom: 20px;
-  font-size: 16px;
+  background: white;
+  max-width: 100%;
+}
+
+.login-card input,
+.login-card button {
+  width: 100%;
+  margin-bottom: 12px;
 }
 
 button {
   background: #315cf5;
   color: white;
-  border: none;
+  border: 0;
   border-radius: 9px;
-  padding: 14px 20px;
-  font-size: 14px;
+  padding: 13px 18px;
   font-weight: bold;
   cursor: pointer;
 }
 
-button:disabled {
+button:disabled,
+select:disabled {
   opacity: .6;
   cursor: wait;
-}
-
-.login-button {
-  width: 100%;
-}
-
-.message {
-  font-size: 13px;
-  color: #b91c1c;
-  margin-top: 15px;
-  line-height: 1.5;
 }
 
 header {
@@ -119,53 +116,55 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-header strong {
-  font-size: 17px;
-}
-
 .dashboard {
-  max-width: 1400px;
+  max-width: 1500px;
   margin: auto;
   padding: 28px;
 }
 
-.stat-card {
-  background: white;
-  padding: 24px;
-  border: 1px solid #e0e7f0;
-  border-radius: 14px;
-  max-width: 300px;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
   margin: 24px 0;
 }
 
-.stat-card span {
-  color: #64748b;
-  font-size: 14px;
-}
-
-.stat-card h2 {
-  font-size: 38px;
-  margin: 10px 0 0;
-  color: #315cf5;
-}
-
-.panel {
+.stat, .panel {
   background: white;
-  border-radius: 14px;
   border: 1px solid #e0e7f0;
-  padding: 22px;
+  border-radius: 14px;
+  padding: 20px;
 }
 
-.panel-header {
+.stat span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  color: #315cf5;
+  margin-top: 10px;
+}
+
+.panel-header,
+.filters,
+.pagination {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.filters input {
+  flex: 1;
+  min-width: 180px;
 }
 
 .table-container {
@@ -175,7 +174,7 @@ header strong {
 table {
   border-collapse: collapse;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 16px;
   font-size: 14px;
 }
 
@@ -193,6 +192,10 @@ th {
   color: #475569;
 }
 
+td select {
+  min-width: 205px;
+}
+
 .footer {
   text-align: center;
   color: #64748b;
@@ -200,13 +203,37 @@ th {
   margin-top: 25px;
 }
 
+.message {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.pagination {
+  margin-top: 18px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #93b4ff;
+  outline-offset: 2px;
+}
+
 @media (max-width: 600px) {
   .dashboard {
-    padding: 16px;
+    padding: 14px;
   }
 
-  .login-card {
-    padding: 26px;
+  .panel, .login-card {
+    padding: 18px;
+  }
+
+  .filters > * {
+    width: 100%;
   }
 }
 </style>
@@ -215,6 +242,7 @@ th {
 <body>
 
 <section id="loginScreen" class="login-container">
+
   <div class="login-card">
 
     <div class="logo">W</div>
@@ -229,6 +257,7 @@ th {
     <form id="loginForm">
 
       <label for="email">Email address</label>
+
       <input
         type="email"
         id="email"
@@ -238,6 +267,7 @@ th {
       >
 
       <label for="password">Password</label>
+
       <input
         type="password"
         id="password"
@@ -246,30 +276,36 @@ th {
         required
       >
 
-      <button
-        id="loginButton"
-        class="login-button"
-        type="submit"
-      >
+      <button id="loginButton" type="submit">
         Secure Sign In
       </button>
 
     </form>
 
-    <div id="loginMessage" class="message" aria-live="polite"></div>
+    <p
+      id="loginMessage"
+      class="message error"
+      aria-live="polite"
+    ></p>
 
     <div class="footer">
       Web Designer Fanatics
     </div>
 
   </div>
+
 </section>
 
 <section id="dashboardScreen" hidden>
 
   <header>
+
     <strong>WEB DESIGNER FANATICS | ADMIN</strong>
-    <button id="logoutButton">Sign Out</button>
+
+    <button id="logoutButton">
+      Sign Out
+    </button>
+
   </header>
 
   <main class="dashboard">
@@ -280,25 +316,62 @@ th {
       Manage and monitor your incoming customer inquiries.
     </p>
 
-    <div class="stat-card">
-      <span>Total Customer Inquiries</span>
-      <h2 id="totalInquiries">—</h2>
-    </div>
+    <div id="stats" class="stats"></div>
 
     <div class="panel">
 
       <div class="panel-header">
+
         <h2>Customer Inquiries</h2>
-        <button id="refreshButton">Refresh</button>
+
+        <button id="refreshButton">
+          Refresh
+        </button>
+
       </div>
 
-      <p id="dashboardMessage" aria-live="polite"></p>
+      <div class="filters">
+
+        <input
+          id="search"
+          type="search"
+          aria-label="Search inquiries"
+          placeholder="Search name, business, email or phone"
+        >
+
+        <select
+          id="filter"
+          aria-label="Filter by status"
+        ></select>
+
+      </div>
+
+      <p
+        id="dashboardMessage"
+        class="message"
+        aria-live="polite"
+      ></p>
 
       <div class="table-container">
+
         <table>
+
           <thead id="tableHead"></thead>
+
           <tbody id="tableBody"></tbody>
+
         </table>
+
+      </div>
+
+      <div class="pagination">
+
+        <button id="prev">Previous</button>
+
+        <span id="pageInfo" class="muted"></span>
+
+        <button id="next">Next</button>
+
       </div>
 
     </div>
@@ -327,241 +400,655 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-const loginScreen =
-  document.getElementById("loginScreen");
+const $ = id => document.getElementById(id);
 
-const dashboardScreen =
-  document.getElementById("dashboardScreen");
+const statuses = [
+  "New",
+  "Contacted",
+  "Consultation Scheduled",
+  "In Progress",
+  "Completed",
+  "Closed",
+  "Closed - Unsuccessful"
+];
 
-const loginMessage =
-  document.getElementById("loginMessage");
+const columns = [
+  ["full_name", "Customer"],
+  ["business_name", "Business"],
+  ["email", "Email"],
+  ["phone", "Phone"],
+  ["service_type", "Service"],
+  ["budget", "Budget"],
+  ["project_details", "Project details"],
+  ["lead_status", "Lead status"],
+  ["created_at", "Received"],
+  ["closed_at", "Closure date"],
+  ["retention_hold", "Retention hold"],
+  ["id", "Reference ID"]
+];
 
-const dashboardMessage =
-  document.getElementById("dashboardMessage");
+let records = [];
+let page = 0;
+let version = 0;
+let busy = false;
 
-let requestVersion = 0;
+const pageSize = 25;
+
+function option(value, label = value) {
+
+  const el = document.createElement("option");
+
+  el.value = value;
+  el.textContent = label;
+
+  return el;
+
+}
+
+$("filter").append(
+  option("", "All statuses"),
+  ...statuses.map(s => option(s))
+);
+
+function message(text, error = false) {
+
+  $("dashboardMessage").textContent = text;
+
+  $("dashboardMessage")
+    .classList.toggle("error", error);
+
+}
 
 function showLogin() {
-  requestVersion++;
-  dashboardScreen.hidden = true;
-  loginScreen.hidden = false;
 
-  document.getElementById("tableHead").replaceChildren();
-  document.getElementById("tableBody").replaceChildren();
-  document.getElementById("totalInquiries").textContent = "—";
-  dashboardMessage.textContent = "";
+  version++;
+
+  records = [];
+  page = 0;
+  busy = false;
+
+  $("dashboardScreen").hidden = true;
+  $("loginScreen").hidden = false;
+
+  $("stats").replaceChildren();
+  $("tableHead").replaceChildren();
+  $("tableBody").replaceChildren();
+
+  $("search").value = "";
+  $("filter").value = "";
+  $("pageInfo").textContent = "";
+
+  message("");
+
 }
 
 async function verifyAdmin() {
 
-  const { data, error } = await db.auth.getUser();
+  const { data, error } =
+    await db.auth.getUser();
 
-  if (
-    error ||
-    !data.user ||
-    data.user.id !== ADMIN_ID
-  ) {
-    showLogin();
-    return false;
-  }
+  return !error &&
+    data.user?.id === ADMIN_ID;
 
-  return true;
 }
 
 async function showDashboard() {
 
-  if (!(await verifyAdmin())) {
+  if (!await verifyAdmin()) {
+
+    showLogin();
     return;
+
   }
 
-  loginScreen.hidden = true;
-  dashboardScreen.hidden = false;
+  $("loginScreen").hidden = true;
+  $("dashboardScreen").hidden = false;
 
   await loadInquiries();
+
 }
 
-document.getElementById("loginForm")
-.addEventListener("submit", async (event) => {
+$("loginForm").addEventListener(
+  "submit",
+  async event => {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  const button =
-    document.getElementById("loginButton");
+    $("loginButton").disabled = true;
+    $("loginMessage").textContent = "";
 
-  button.disabled = true;
-  loginMessage.textContent = "";
+    try {
 
-  try {
+      const { data, error } =
+        await db.auth.signInWithPassword({
 
-    const email =
-      document.getElementById("email").value.trim();
+          email: $("email").value.trim(),
 
-    const password =
-      document.getElementById("password").value;
+          password: $("password").value
 
-    const { data, error } =
-      await db.auth.signInWithPassword({
-        email,
-        password
-      });
+        });
 
-    if (error || !data.user) {
-      loginMessage.textContent =
-        "Unable to sign in. Check your credentials.";
-      return;
+      if (error || !data.user) {
+
+        $("loginMessage").textContent =
+          "Unable to sign in. Check your credentials.";
+
+        return;
+
+      }
+
+      if (data.user.id !== ADMIN_ID) {
+
+        await db.auth.signOut();
+
+        $("loginMessage").textContent =
+          "Unauthorized account.";
+
+        return;
+
+      }
+
+      $("loginForm").reset();
+
+      await showDashboard();
+
+    } catch (error) {
+
+      $("loginMessage").textContent =
+        "Connection error. Please try again.";
+
+    } finally {
+
+      $("loginButton").disabled = false;
+
     }
 
-    if (data.user.id !== ADMIN_ID) {
+  }
+);
 
-      await db.auth.signOut();
+function renderStats() {
 
-      loginMessage.textContent =
-        "Unauthorized account.";
+  const entries = [
 
-      return;
-    }
+    ["Total inquiries", records.length],
 
-    document.getElementById("loginForm").reset();
+    ...statuses.map(status => [
 
-    await showDashboard();
+      status,
 
-  } catch (error) {
+      records.filter(
+        record => record.lead_status === status
+      ).length
 
-    loginMessage.textContent =
-      "Connection error. Please try again.";
+    ])
 
-  } finally {
+  ];
 
-    button.disabled = false;
+  $("stats").replaceChildren(
+
+    ...entries.map(([label, count]) => {
+
+      const card = document.createElement("div");
+
+      card.className = "stat";
+
+      const span = document.createElement("span");
+
+      span.textContent = label;
+
+      const strong = document.createElement("strong");
+
+      strong.textContent = count;
+
+      card.append(span, strong);
+
+      return card;
+
+    })
+
+  );
+
+}
+
+function format(value, key) {
+
+  if (value == null || value === "") {
+    return "—";
+  }
+
+  if (
+    key === "created_at" ||
+    key === "closed_at"
+  ) {
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? String(value)
+      : date.toLocaleString();
 
   }
 
-});
+  if (typeof value === "boolean") {
+    return value ? "Yes" : "No";
+  }
+
+  return String(value);
+
+}
+
+function render() {
+
+  const term =
+    $("search").value.trim().toLowerCase();
+
+  const filter =
+    $("filter").value;
+
+  const filtered = records.filter(record =>
+
+    (!filter || record.lead_status === filter)
+
+    &&
+
+    [
+      "full_name",
+      "business_name",
+      "email",
+      "phone"
+    ].some(key =>
+
+      String(record[key] ?? "")
+        .toLowerCase()
+        .includes(term)
+
+    )
+
+  );
+
+  const pages = Math.max(
+    1,
+    Math.ceil(filtered.length / pageSize)
+  );
+
+  page = Math.max(
+    0,
+    Math.min(page, pages - 1)
+  );
+
+  const headerRow =
+    document.createElement("tr");
+
+  for (const [, label] of columns) {
+
+    const th = document.createElement("th");
+
+    th.scope = "col";
+    th.textContent = label;
+
+    headerRow.append(th);
+
+  }
+
+  $("tableHead").replaceChildren(headerRow);
+  $("tableBody").replaceChildren();
+
+  const visibleRecords = filtered.slice(
+    page * pageSize,
+    (page + 1) * pageSize
+  );
+
+  for (const inquiry of visibleRecords) {
+
+    const row = document.createElement("tr");
+
+    for (const [key] of columns) {
+
+      const cell = document.createElement("td");
+
+      if (key === "lead_status") {
+
+        const select =
+          document.createElement("select");
+
+        select.setAttribute(
+          "aria-label",
+          "Lead status for " + inquiry.business_name
+        );
+
+        select.append(
+          ...statuses.map(status => option(status))
+        );
+
+        select.value = inquiry.lead_status;
+
+        select.disabled = busy;
+
+        select.addEventListener(
+          "change",
+          () => saveStatus(inquiry, select.value)
+        );
+
+        cell.append(select);
+
+      } else {
+
+        cell.textContent =
+          format(inquiry[key], key);
+
+      }
+
+      row.append(cell);
+
+    }
+
+    $("tableBody").append(row);
+
+  }
+
+  $("pageInfo").textContent =
+    `${filtered.length} matching inquiries · Page ${page + 1} of ${pages}`;
+
+  $("prev").disabled =
+    busy || page === 0;
+
+  $("next").disabled =
+    busy || page >= pages - 1;
+
+  $("refreshButton").disabled = busy;
+
+}
 
 async function loadInquiries() {
 
-  const version = ++requestVersion;
-
-  if (!(await verifyAdmin())) {
+  if (busy || $("dashboardScreen").hidden) {
     return;
   }
 
-  dashboardMessage.textContent =
-    "Loading customer inquiries...";
+  const token = ++version;
 
-  const head = document.getElementById("tableHead");
-  const body = document.getElementById("tableBody");
+  busy = true;
 
-  head.replaceChildren();
-  body.replaceChildren();
+  render();
 
-  document.getElementById("totalInquiries").textContent = "—";
+  message("Loading customer inquiries...");
 
   try {
 
-    const { data, error, count } = await db
-      .from("customer_inquiries")
-      .select("*", { count: "exact" })
-      .limit(100);
+    if (!await verifyAdmin()) {
 
-    if (version !== requestVersion) {
-      return;
-    }
-
-    if (error) {
-
-      dashboardMessage.textContent =
-        "Unable to load inquiries: " + error.message;
+      if (token === version) {
+        showLogin();
+      }
 
       return;
+
     }
 
-    document.getElementById("totalInquiries")
-      .textContent = count ?? data.length;
+    const all = [];
 
-    if (!data.length) {
+    let offset = 0;
 
-      dashboardMessage.textContent =
-        "No customer inquiries yet.";
+    while (true) {
 
-      return;
+      const { data, error, count } = await db
+
+        .from("customer_inquiries")
+
+        .select("*", { count: "exact" })
+
+        .order("created_at", {
+          ascending: false
+        })
+
+        .order("id")
+
+        .range(offset, offset + 199);
+
+      if (token !== version) {
+        return;
+      }
+
+      if (error) {
+        throw error;
+      }
+
+      all.push(...data);
+
+      offset += data.length;
+
+      if (!data.length || offset >= count) {
+        break;
+      }
+
     }
 
-    const columns = Object.keys(data[0]);
+    records = all;
 
-    const headerRow = document.createElement("tr");
+    renderStats();
 
-    columns.forEach(column => {
-
-      const th = document.createElement("th");
-
-      th.textContent = column.replace(/_/g, " ");
-
-      headerRow.appendChild(th);
-
-    });
-
-    head.appendChild(headerRow);
-
-    data.forEach(inquiry => {
-
-      const row = document.createElement("tr");
-
-      columns.forEach(column => {
-
-        const cell = document.createElement("td");
-
-        const value = inquiry[column];
-
-        cell.textContent =
-          value === null
-          ? "—"
-          : typeof value === "object"
-          ? JSON.stringify(value)
-          : String(value);
-
-        row.appendChild(cell);
-
-      });
-
-      body.appendChild(row);
-
-    });
-
-    dashboardMessage.textContent =
-      "Showing " + data.length + " customer inquiries.";
+    message(
+      records.length
+        ? "Customer inquiries loaded."
+        : "No customer inquiries yet."
+    );
 
   } catch (error) {
 
-    if (version === requestVersion) {
-      dashboardMessage.textContent =
-        "Unable to connect. Please try again.";
+    if (token === version) {
+
+      records = [];
+
+      $("stats").replaceChildren();
+
+      message(
+        "Unable to load inquiries. Please refresh.",
+        true
+      );
+
+    }
+
+  } finally {
+
+    if (token === version) {
+
+      busy = false;
+
+      render();
+
     }
 
   }
 
 }
 
-document.getElementById("refreshButton")
-.addEventListener("click", loadInquiries);
+async function saveStatus(inquiry, status) {
 
-document.getElementById("logoutButton")
-.addEventListener("click", async () => {
+  if (
+    busy ||
+    status === inquiry.lead_status
+  ) {
+    return;
+  }
+
+  if (!statuses.includes(status)) {
+    return;
+  }
+
+  if (
+    status === "Closed - Unsuccessful"
+    &&
+    !window.confirm(
+      "Close this inquiry as unsuccessful? This starts its retention period."
+    )
+  ) {
+
+    render();
+
+    return;
+
+  }
+
+  const token = ++version;
+
+  busy = true;
+
+  render();
+
+  message("Saving lead status...");
+
+  try {
+
+    if (!await verifyAdmin()) {
+
+      if (token === version) {
+        showLogin();
+      }
+
+      return;
+
+    }
+
+    const { data, error } = await db
+
+      .from("customer_inquiries")
+
+      .update({
+        lead_status: status
+      })
+
+      .eq("id", inquiry.id)
+
+      .eq("lead_status", inquiry.lead_status)
+
+      .select("*")
+
+      .single();
+
+    if (token !== version) {
+      return;
+    }
+
+    if (error || !data) {
+
+      throw error ||
+        new Error("No updated record");
+
+    }
+
+    records = records.map(record =>
+
+      record.id === data.id
+        ? data
+        : record
+
+    );
+
+    renderStats();
+
+    message("Lead status saved successfully.");
+
+  } catch (error) {
+
+    if (token === version) {
+
+      message(
+        "Unable to save status. Refresh before trying again.",
+        true
+      );
+
+    }
+
+  } finally {
+
+    if (token === version) {
+
+      busy = false;
+
+      render();
+
+    }
+
+  }
+
+}
+
+$("search").addEventListener(
+  "input",
+  () => {
+
+    page = 0;
+
+    render();
+
+  }
+);
+
+$("filter").addEventListener(
+  "change",
+  () => {
+
+    page = 0;
+
+    render();
+
+  }
+);
+
+$("prev").onclick = () => {
+
+  page--;
+
+  render();
+
+};
+
+$("next").onclick = () => {
+
+  page++;
+
+  render();
+
+};
+
+$("refreshButton").onclick = loadInquiries;
+
+$("logoutButton").onclick = async () => {
 
   showLogin();
 
-  const { error } = await db.auth.signOut();
+  $("loginButton").disabled = true;
 
-  loginMessage.textContent = error
-    ? "Sign out failed. Please try again."
-    : "You have been signed out.";
+  try {
 
-});
+    const { error } =
+      await db.auth.signOut();
 
-db.auth.onAuthStateChange((event) => {
+    $("loginMessage").textContent = error
+
+      ? "Sign out failed. Please try again."
+
+      : "You have been signed out.";
+
+  } catch (error) {
+
+    $("loginMessage").textContent =
+      "Sign out failed. Please try again.";
+
+  } finally {
+
+    $("loginButton").disabled = false;
+
+  }
+
+};
+
+db.auth.onAuthStateChange(event => {
 
   if (event === "SIGNED_OUT") {
+
     showLogin();
+
   }
 
 });
@@ -571,7 +1058,9 @@ async function initialize() {
   try {
 
     if (await verifyAdmin()) {
+
       await showDashboard();
+
     }
 
   } catch (error) {
