@@ -1,0 +1,1022 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Schedule a free website consultation with Web Designer Fanatics.">
+<title>Book a Consultation | Web Designer Fanatics</title>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<style>
+:root {
+  --navy: #0c1830;
+  --ink: #10213b;
+  --blue: #315cf5;
+  --cyan: #70d9e8;
+  --pale: #f3f6fc;
+  --muted: #62718a;
+  --line: #e5eaf2;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--pale);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo {
+  background: var(--cyan);
+  color: var(--navy);
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: 26px;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0c1830, #193b79);
+  color: white;
+  text-align: center;
+  padding: 65px 20px 85px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  margin: 16px 0;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #dbe5f5;
+}
+
+.container {
+  max-width: 1120px;
+  margin: -35px auto 50px;
+  padding: 0 18px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(12,24,48,.07);
+}
+
+h2 {
+  margin-top: 0;
+  line-height: 1.3;
+}
+
+h3 {
+  margin-top: 28px;
+}
+
+.price {
+  color: var(--blue);
+  font-size: 36px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.detail {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail small {
+  display: block;
+  color: var(--muted);
+}
+
+.benefits {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.benefits li {
+  margin-bottom: 10px;
+}
+
+.step {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 3px;
+}
+
+.date-button,
+.time-button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 8px;
+  cursor: pointer;
+  font: inherit;
+  transition: .2s;
+}
+
+.date-button strong {
+  display: block;
+  font-size: 20px;
+}
+
+.date-button span {
+  font-size: 12px;
+}
+
+.date-button:hover,
+.time-button:hover {
+  border-color: var(--blue);
+}
+
+.selected {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.selection {
+  background: #edf2ff;
+  color: #2347bf;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 30px 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5ddea;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.security {
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.privacy {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 18px 0;
+}
+
+.submit {
+  width: 100%;
+  border: 0;
+  border-radius: 11px;
+  background: var(--blue);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 17px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #2449d5;
+}
+
+.submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.message {
+  padding: 14px;
+  border-radius: 10px;
+  margin: 16px 0;
+  background: #edf2ff;
+  color: var(--ink);
+}
+
+.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.success {
+  text-align: center;
+  padding: 25px 0;
+}
+
+.success-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 42px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+}
+
+.confirmation-details {
+  background: var(--pale);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.home-button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 13px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+footer {
+  background: var(--navy);
+  color: #c5d2e6;
+  padding: 35px 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--cyan);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 45px 20px 70px;
+  }
+
+  .brand {
+    font-size: 12px;
+  }
+
+  .date-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <span class="logo">W</span>
+    WEB DESIGNER FANATICS
+  </div>
+  <a href="/">&#8592; Back to website</a>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Let's build something great</div>
+  <h1>Book Your Free Website Consultation</h1>
+  <p>
+    Tell us about your business, discuss your goals,
+    and discover how a professional website can help
+    your business grow.
+  </p>
+</section>
+
+<main class="container">
+
+  <aside class="card">
+    <div class="step">Your consultation</div>
+
+    <h2 id="consultationName">
+      Free Website Consultation
+    </h2>
+
+    <div class="price" id="price">FREE</div>
+
+    <div class="detail">
+      <small>Duration</small>
+      <strong id="duration">30 minutes</strong>
+    </div>
+
+    <div class="detail">
+      <small>Meeting method</small>
+      <strong id="method">Phone call</strong>
+    </div>
+
+    <div class="detail">
+      <small>Time zone</small>
+      <strong id="timezone">Eastern Time</strong>
+    </div>
+
+    <h3>What we'll discuss</h3>
+
+    <ul class="benefits">
+      <li>Your business and website goals</li>
+      <li>Website design and redesign options</li>
+      <li>Features and business integrations</li>
+      <li>Pricing and project timelines</li>
+      <li>Recommendations for your business</li>
+    </ul>
+
+    <p class="subtitle">
+      No payment is required for a free consultation.
+      No obligation to purchase.
+    </p>
+
+    <p class="subtitle">
+      Questions?
+      <a href="mailto:contact@webdesignerfanatics.com">
+        Contact us
+      </a>
+    </p>
+  </aside>
+
+  <section class="card">
+
+    <div id="bookingContent">
+
+      <div class="step">Step 01</div>
+      <h2>Select a date and time</h2>
+
+      <p class="subtitle">
+        Choose an available appointment below.
+        All times use the time zone shown on this page.
+      </p>
+
+      <div id="availabilityMessage"
+           class="message"
+           role="status">
+        Loading available appointments...
+      </div>
+
+      <div id="dateGrid" class="date-grid"></div>
+
+      <div id="timeSection" hidden>
+        <h3>Available times</h3>
+        <div id="timeGrid" class="time-grid"></div>
+      </div>
+
+      <div id="selection"
+           class="selection"
+           aria-live="polite"
+           hidden>
+      </div>
+
+      <hr>
+
+      <div class="step">Step 02</div>
+      <h2>Tell us about yourself</h2>
+
+      <p class="subtitle">
+        Fields marked with an asterisk are required.
+      </p>
+
+      <form id="bookingForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="full_name">Full name *</label>
+            <input id="full_name"
+                   name="full_name"
+                   autocomplete="name"
+                   maxlength="150"
+                   required>
+          </div>
+
+          <div class="field">
+            <label for="business_name">Business name</label>
+            <input id="business_name"
+                   name="business_name"
+                   autocomplete="organization"
+                   maxlength="150">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email"
+                   name="email"
+                   type="email"
+                   autocomplete="email"
+                   maxlength="254"
+                   required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number *</label>
+            <input id="phone"
+                   name="phone"
+                   type="tel"
+                   autocomplete="tel"
+                   maxlength="40"
+                   required>
+          </div>
+
+          <div class="field full">
+            <label for="service_type">
+              What service are you interested in?
+            </label>
+
+            <select id="service_type" name="service_type">
+              <option value="">Select a service</option>
+              <option>New Website Design</option>
+              <option>Website Redesign</option>
+              <option>Online Appointment Booking</option>
+              <option>AI Chatbot Integration</option>
+              <option>Automated Customer Service</option>
+              <option>Business Integrations</option>
+              <option>Website Maintenance</option>
+              <option>Not Sure Yet</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="project_details">
+              Tell us about your project
+            </label>
+
+            <textarea id="project_details"
+                      name="project_details"
+                      maxlength="3000"
+                      placeholder="Describe your business, website needs, and goals..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="customer_notes">
+              Additional notes
+            </label>
+
+            <textarea id="customer_notes"
+                      name="customer_notes"
+                      maxlength="2000"
+                      placeholder="Anything else we should know?"></textarea>
+          </div>
+
+        </div>
+
+        <hr>
+
+        <div class="step">Step 03</div>
+        <h2>Confirm your consultation</h2>
+
+        <div class="security">
+          <div class="cf-turnstile"
+               data-sitekey="0x4AAAAAAG3G8rg-lcg--lWF"
+               data-theme="light"
+               data-size="flexible">
+          </div>
+        </div>
+
+        <p class="privacy">
+          By submitting this form, you agree to be
+          contacted by Web Designer Fanatics regarding
+          your consultation. Your information will be
+          used to manage your appointment and respond
+          to your inquiry.
+        </p>
+
+        <div id="formMessage"
+             class="message"
+             role="alert"
+             hidden>
+        </div>
+
+        <button id="submitButton"
+                class="submit"
+                type="submit"
+                disabled>
+          Confirm Free Consultation
+        </button>
+
+      </form>
+
+    </div>
+
+    <div id="successContent" class="success" hidden>
+
+      <div class="success-icon">&#10003;</div>
+
+      <h2 id="successTitle">
+        Consultation Booked!
+      </h2>
+
+      <p id="successMessage"></p>
+
+      <div class="confirmation-details">
+
+        <p>
+          <strong>Date:</strong>
+          <span id="confirmedDate"></span>
+        </p>
+
+        <p>
+          <strong>Time:</strong>
+          <span id="confirmedTime"></span>
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          <span id="confirmedStatus"></span>
+        </p>
+
+        <p>
+          <strong>Booking ID:</strong>
+          <span id="confirmedId"></span>
+        </p>
+
+      </div>
+
+      <p id="emailMessage" class="subtitle"></p>
+
+      <a class="home-button" href="/">
+        Return to Homepage
+      </a>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <strong>WEB DESIGNER FANATICS</strong>
+
+  <p>Your vision. Our creativity. A website that works.</p>
+
+  <p>
+    <a href="mailto:contact@webdesignerfanatics.com">
+      contact@webdesignerfanatics.com
+    </a>
+  </p>
+
+  <p>
+    &copy; <span id="year"></span>
+    Web Designer Fanatics. All rights reserved.
+  </p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let availability = null;
+let selectedDate = null;
+let selectedSlot = null;
+let submitting = false;
+
+$("year").textContent = new Date().getFullYear();
+
+function formatDate(date) {
+  return new Date(date + "T12:00:00Z")
+    .toLocaleDateString("en-US", {
+      timeZone: "UTC",
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    });
+}
+
+function showMessage(message, isError = false) {
+  $("formMessage").textContent = message;
+  $("formMessage").className =
+    "message" + (isError ? " error" : "");
+  $("formMessage").hidden = false;
+}
+
+function updateSubmit() {
+  $("submitButton").disabled =
+    submitting ||
+    !selectedSlot ||
+    !availability?.booking_enabled;
+}
+
+function resetSelection() {
+  selectedDate = null;
+  selectedSlot = null;
+  $("selection").hidden = true;
+  $("timeSection").hidden = true;
+  $("timeGrid").replaceChildren();
+  updateSubmit();
+}
+
+async function loadAvailability() {
+  availability = null;
+  resetSelection();
+
+  $("dateGrid").replaceChildren();
+
+  $("availabilityMessage").hidden = false;
+  $("availabilityMessage").className = "message";
+  $("availabilityMessage").textContent =
+    "Loading available appointments...";
+
+  try {
+    const response = await fetch("/api/availability", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Availability request failed");
+    }
+
+    availability = await response.json();
+
+    $("consultationName").textContent =
+      availability.consultation_name ||
+      "Free Website Consultation";
+
+    $("duration").textContent =
+      availability.duration_minutes + " minutes";
+
+    $("method").textContent =
+      availability.consultation_method;
+
+    $("timezone").textContent =
+      availability.timezone === "America/New_York"
+        ? "Eastern Time (ET)"
+        : availability.timezone;
+
+    $("price").textContent =
+      availability.price_cents === 0
+        ? "FREE"
+        : new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD"
+          }).format(availability.price_cents / 100);
+
+    if (!availability.booking_enabled) {
+      $("availabilityMessage").textContent =
+        "Online booking is currently unavailable. Please contact us.";
+      return;
+    }
+
+    if (availability.price_cents !== 0) {
+      availability.booking_enabled = false;
+      $("availabilityMessage").textContent =
+        "Please contact us to arrange this consultation.";
+      return;
+    }
+
+    const dates = (availability.dates || [])
+      .filter(day => day.slots?.length);
+
+    if (!dates.length) {
+      $("availabilityMessage").textContent =
+        "No appointments are currently available. Please check again later.";
+      return;
+    }
+
+    $("availabilityMessage").hidden = true;
+
+    dates.forEach(day => {
+      const date = new Date(day.date + "T12:00:00Z");
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "date-button";
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", formatDate(day.date));
+
+      const weekday = document.createElement("span");
+      weekday.textContent = date.toLocaleDateString(
+        "en-US",
+        { weekday: "short", timeZone: "UTC" }
+      );
+
+      const number = document.createElement("strong");
+      number.textContent = date.getUTCDate();
+
+      const month = document.createElement("span");
+      month.textContent = date.toLocaleDateString(
+        "en-US",
+        { month: "short", timeZone: "UTC" }
+      );
+
+      button.append(weekday, number, month);
+
+      button.addEventListener("click", () => {
+        if (submitting) return;
+
+        document.querySelectorAll(".date-button")
+          .forEach(item => {
+            item.classList.remove("selected");
+            item.setAttribute("aria-pressed", "false");
+          });
+
+        button.classList.add("selected");
+        button.setAttribute("aria-pressed", "true");
+
+        selectedDate = day.date;
+        selectedSlot = null;
+
+        $("selection").hidden = true;
+
+        renderTimes(day.slots);
+        updateSubmit();
+      });
+
+      $("dateGrid").appendChild(button);
+    });
+
+  } catch (error) {
+    availability = null;
+
+    $("availabilityMessage").className = "message error";
+    $("availabilityMessage").textContent =
+      "Unable to load appointments. Please refresh the page or contact us.";
+
+    updateSubmit();
+  }
+}
+
+function renderTimes(slots) {
+  $("timeGrid").replaceChildren();
+  $("timeSection").hidden = false;
+
+  slots.forEach(slot => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "time-button";
+    button.textContent = slot.label;
+    button.setAttribute("aria-pressed", "false");
+
+    button.addEventListener("click", () => {
+      if (submitting) return;
+
+      document.querySelectorAll(".time-button")
+        .forEach(item => {
+          item.classList.remove("selected");
+          item.setAttribute("aria-pressed", "false");
+        });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+
+      selectedSlot = slot;
+
+      $("selection").textContent =
+        formatDate(selectedDate) +
+        " at " +
+        slot.label +
+        " (" + $("timezone").textContent + ")";
+
+      $("selection").hidden = false;
+      $("formMessage").hidden = true;
+
+      updateSubmit();
+    });
+
+    $("timeGrid").appendChild(button);
+  });
+}
+
+$("bookingForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (submitting) return;
+
+  $("formMessage").hidden = true;
+
+  if (!selectedSlot) {
+    showMessage("Please select a date and time.", true);
+    return;
+  }
+
+  const formData = new FormData(event.target);
+
+  const token = formData.get("cf-turnstile-response");
+
+  if (!token) {
+    showMessage(
+      "Please complete the security verification.",
+      true
+    );
+    return;
+  }
+
+  const payload = {
+    full_name: formData.get("full_name"),
+    business_name: formData.get("business_name"),
+    email: formData.get("email"),
+    phone: formData.get("phone"),
+    service_type: formData.get("service_type"),
+    project_details: formData.get("project_details"),
+    customer_notes: formData.get("customer_notes"),
+    start_at: selectedSlot.start_at,
+    "cf-turnstile-response": token
+  };
+
+  submitting = true;
+  updateSubmit();
+
+  $("submitButton").textContent =
+    "Confirming your consultation...";
+
+  try {
+    const response = await fetch("/api/booking", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      showMessage(
+        result.error || "Unable to complete your booking.",
+        true
+      );
+
+      if (response.status === 409 ||
+          response.status === 503) {
+        await loadAvailability();
+      }
+
+      window.turnstile?.reset();
+      return;
+    }
+
+    $("bookingContent").hidden = true;
+    $("successContent").hidden = false;
+
+    $("successTitle").textContent =
+      result.status === "Confirmed"
+        ? "Consultation Confirmed!"
+        : "Consultation Requested!";
+
+    $("successMessage").textContent =
+      "Thank you for choosing Web Designer Fanatics.";
+
+    $("confirmedDate").textContent = result.date;
+    $("confirmedTime").textContent = result.time;
+    $("confirmedStatus").textContent = result.status;
+    $("confirmedId").textContent = result.booking_id;
+
+    $("emailMessage").textContent =
+      result.customer_email_sent
+        ? "Your confirmation email has been submitted for delivery. Please check your inbox."
+        : "Your booking was saved, but we could not send your confirmation email. Please keep your booking ID.";
+
+    $("successContent").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  } catch (error) {
+    showMessage(
+      "We could not verify your booking result. Please contact us before trying again to avoid duplicate appointments.",
+      true
+    );
+
+    await loadAvailability();
+    window.turnstile?.reset();
+
+  } finally {
+    submitting = false;
+
+    $("submitButton").textContent =
+      "Confirm Free Consultation";
+
+    updateSubmit();
+  }
+});
+
+loadAvailability();
+</script>
+
+</body>
+</html>
